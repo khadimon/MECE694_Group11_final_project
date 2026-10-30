@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Numba / caches
+*.nbi
+*.nbc
+
+# Data (large rasters, keep out of git)
+data/*
+!data/.gitkeep
+!data/README.md
+*.tif
+*.tiff
+*.las
+*.laz
+*.npy
+*.npz
+*.pkl
+
+# Outputs (regenerate with experiments.py)
+results/*
+!results/.gitkeep
+# figures/ is tracked so the report figures are visible on GitHub
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
