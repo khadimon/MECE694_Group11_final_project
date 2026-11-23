@@ -17,6 +17,7 @@
 % Output:  data/routes.mat
 
 clear; clc; close all;
+addpath('src');
 dataDir = 'data';
 load(fullfile(dataDir, 'terrain.mat'),  'dtm');
 load(fullfile(dataDir, 'features.mat'), 'hillshade');

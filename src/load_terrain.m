@@ -8,7 +8,7 @@
 clear; clc; close all;
 
 %% 1. File locations - edit these to match your folder
-dataDir = 'data';
+dataDir = fullfile(fileparts(mfilename('fullpath')), '..', 'data');
 dtmFile = fullfile(dataDir, 'RogersPass_dtm.tif');
 dsmFile = fullfile(dataDir, 'RogersPass_dsm.tif');
 

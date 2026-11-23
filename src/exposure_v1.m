@@ -18,6 +18,7 @@
 % Output:  data/exposure_v1.mat
 
 clear; clc; close all;
+addpath('src');  
 dataDir = 'data';
 load(fullfile(dataDir, 'terrain.mat'),  'dtm', 'canopy');
 load(fullfile(dataDir, 'features.mat'), 'slope', 'hillshade');
