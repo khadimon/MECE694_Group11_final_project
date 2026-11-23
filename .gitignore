@@ -39,3 +39,4 @@ Thumbs.db
 .envforrest_data/*.jp2
 forrest_data/B04_merged.tif
 forrest_data/B08_merged.tif
+*.jp2
