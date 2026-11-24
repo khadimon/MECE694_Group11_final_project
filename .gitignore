@@ -14,6 +14,8 @@ env/
 *.nbc
 
 # Data (large rasters, keep out of git)
+*.tif
+*.tiff
 data/*
 !data/.gitkeep
 !data/README.md
@@ -43,3 +45,4 @@ forrest_data/B08_merged.tif
 forrest_data/ndvi_rogers.tif
 forrest_data/forrest_mask_raw.tif
 forrest_data/forrest_reprojected.tif
+forrest_data/forrest_mask_raw.tif
