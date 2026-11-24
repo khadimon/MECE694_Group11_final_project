@@ -40,3 +40,6 @@ Thumbs.db
 forrest_data/B04_merged.tif
 forrest_data/B08_merged.tif
 *.jp2
+forrest_data/ndvi_rogers.tif
+forrest_data/forrest_mask_raw.tif
+forrest_data/forrest_reprojected.tif
