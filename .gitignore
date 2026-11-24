@@ -46,3 +46,4 @@ forrest_data/ndvi_rogers.tif
 forrest_data/forrest_mask_raw.tif
 forrest_data/forrest_reprojected.tif
 forrest_data/forrest_mask_raw.tif
+*.aux.xml
