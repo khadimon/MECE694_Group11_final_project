@@ -88,7 +88,7 @@ Place the following files in `data/` before running:
 - `RogersPass_dtm.tif` — NRCan MRDEM-30 digital terrain model
 - `RogersPass_dsm.tif` — NRCan digital surface model
 
-The forest mask files in `forrest_data/` are already in the repo and do not need to be regenerated.
+The forest mask files need to be located in `forrest_data/`. See [DATA_SETUP.md](DATA_SETUP.md) for instructions on downloading and generating all required data files.
 
 ### Run order
 Open MATLAB, set working directory to the project root, then run scripts in order:
