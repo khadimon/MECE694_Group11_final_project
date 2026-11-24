@@ -1,3 +1,4 @@
+ls
 # Python
 __pycache__/
 *.py[cod]
@@ -16,8 +17,7 @@ env/
 data/*
 !data/.gitkeep
 !data/README.md
-*.tif
-*.tiff
+
 *.las
 *.laz
 *.npy
