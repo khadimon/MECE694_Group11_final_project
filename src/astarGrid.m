@@ -1,7 +1,7 @@
-function [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, dirs)
+function [path, cost, nExpanded, closed] = astarGrid(costCube, startIdx, goalIdx, hVec, dirs, wH, wG)
 % ASTARGRID  A* shortest path on an 8-connected grid with DIRECTED edge costs.
 %
-%   [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, dirs)
+%   [path, cost, nExpanded, closed] = astarGrid(costCube, startIdx, goalIdx, hVec, dirs, wH, wG)
 %
 %   costCube(r,c,k) : cost of moving from cell (r,c) in direction k (Inf = blocked)
 %   startIdx, goalIdx: linear indices of the start and goal cells
@@ -12,9 +12,21 @@ function [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, 
 %   path      : linear indices from start to goal ([] if unreachable)
 %   cost      : total cost of the path
 %   nExpanded : number of nodes expanded (a measure of search effort)
+%   closed    : N x 1 logical, true for every expanded node (for plotting)
+%
+%   Optional weights on the priority key  f = wG*g + wH*h  (defaults wH = 1, wG = 1):
+%     wG = 1, wH = 1  -> A*                 optimal if h never overestimates
+%     wG = 1, wH = 0  -> Dijkstra           (uniform-cost search, uninformed)
+%     wG = 1, wH > 1  -> weighted A*        cost <= wH x optimal, fewer expansions
+%     wG = 0, wH = 1  -> greedy best-first  fastest, no optimality guarantee
+%   Expanded nodes are never reopened, which keeps the weighted-A* bound
+%   because our heuristics are consistent (h(u) <= cost(u,v) + h(v)).
 %
 % Uses a binary min-heap written inline: MATLAB has no built-in priority queue,
 % and calling a helper per push/pop would copy the heap arrays every time.
+
+    if nargin < 6 || isempty(wH), wH = 1; end
+    if nargin < 7 || isempty(wG), wG = 1; end
 
     [nR, nC, nD] = size(costCube);
     N       = nR * nC;
@@ -27,7 +39,7 @@ function [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, 
 
     cap = 8*N + 16;                            % lazy deletion -> allow duplicates
     hk  = zeros(cap, 1);  hn = zeros(cap, 1);  hs = 1;
-    hk(1) = hVec(startIdx);  hn(1) = startIdx;
+    hk(1) = wH * hVec(startIdx);  hn(1) = startIdx;
     nExpanded = 0;
 
     while hs > 0
@@ -67,7 +79,7 @@ function [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, 
             gv = g(u) + w;
             if gv < g(v)
                 g(v) = gv;  parent(v) = u;
-                hs = hs + 1;  hk(hs) = gv + hVec(v);  hn(hs) = v;
+                hs = hs + 1;  hk(hs) = wG*gv + wH*hVec(v);  hn(hs) = v;
                 i = hs;
                 while i > 1                    % sift up
                     pI = floor(i/2);
