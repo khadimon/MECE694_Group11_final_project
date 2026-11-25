@@ -156,8 +156,8 @@ for m = 2:nM
     fprintf('%-9s %15.1f%% %13.1f%% %14.0f m %13.0f%%\n', meth(m).short, ...
             mean(xt), mean(xe), mean(sep(m,:)), mean(close60(m,:)));
 end
-fprintf('(Exact methods give the same answer as astar_routes.m; the collapse is a property\n');
-fprintf(' of the cost models. Approximate methods add noise but do not change the picture.)\n');
+fprintf('(Dijkstra and A* agree: the collapse is a property of the cost models, not of A*.\n');
+fprintf(' The approximate methods'' routes are too far from optimal for this comparison to mean much.)\n');
 
 %% 5. Figure: search footprint for one destination (time objective)
 xC = R.XWorldLimits + [0.5 -0.5]*cs;
