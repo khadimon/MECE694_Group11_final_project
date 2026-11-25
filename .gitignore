@@ -1,3 +1,4 @@
+ls
 # Python
 __pycache__/
 *.py[cod]
@@ -13,11 +14,12 @@ env/
 *.nbc
 
 # Data (large rasters, keep out of git)
+*.tif
+*.tiff
 data/*
 !data/.gitkeep
 !data/README.md
-*.tif
-*.tiff
+
 *.las
 *.laz
 *.npy
@@ -40,3 +42,8 @@ Thumbs.db
 forrest_data/B04_merged.tif
 forrest_data/B08_merged.tif
 *.jp2
+forrest_data/ndvi_rogers.tif
+forrest_data/forrest_mask_raw.tif
+forrest_data/forrest_reprojected.tif
+forrest_data/forrest_mask_raw.tif
+*.aux.xml
