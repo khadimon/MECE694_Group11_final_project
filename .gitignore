@@ -1,4 +1,3 @@
-ls
 # Python
 __pycache__/
 *.py[cod]
@@ -38,12 +37,15 @@ Thumbs.db
 .idea/
 
 # Secrets
-.envforrest_data/*.jp2
-forrest_data/B04_merged.tif
-forrest_data/B08_merged.tif
+.envforest_data/*.jp2
+forest_data/B04_merged.tif
+forest_data/B08_merged.tif
 *.jp2
-forrest_data/ndvi_rogers.tif
-forrest_data/forrest_mask_raw.tif
-forrest_data/forrest_reprojected.tif
-forrest_data/forrest_mask_raw.tif
+forest_data/ndvi_rogers.tif
+forest_data/forest_mask_raw.tif
+forest_data/forest_reprojected.tif
+forest_data/forest_mask_raw.tif
 *.aux.xml
+
+#MATLAB
+.MATLABDriveTag

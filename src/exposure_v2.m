@@ -17,7 +17,7 @@
 %
 % Inputs:  data/terrain.mat, features.mat, costs.mat, routes.mat
 %          data/exposure_v1.mat  (reuses overhead layer from v1)
-%          forrest_data/forrest_mask_30m.tif
+%          forest_data/forest_mask_30m.tif
 % Output:  data/exposure_v2.mat
 
 clear; clc; close all;
@@ -33,7 +33,7 @@ exposure_v1 = exposure;   % keep v1 for comparison plot
 N = nR * nC;
 
 % ── Forest mask ───────────────────────────────────────────────────────────────
-[forest_raw, ~] = readgeoraster(fullfile('forrest_data', 'forrest_mask_30m.tif'));
+[forest_raw, ~] = readgeoraster(fullfile('forest_data', 'forest_mask_30m.tif'));
 forest_mask = double(forest_raw);
 forest_mask(forest_mask < 0) = 0;
 forest_mask = forest_mask(1:nR, 1:nC);

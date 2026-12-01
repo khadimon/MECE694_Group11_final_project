@@ -69,7 +69,7 @@ MECE694_final_project/
 │   ├── exposure_v1.m       # Step 5b: + Sentinel-2 forest suppression
 │   └── exposure_v2.m       # Step 5c: Mamdani fuzzy inference system
 ├── data/                   # Input terrain data (DTM + DSM .tif files)
-├── forrest_data/           # Sentinel-2 derived forest mask
+├── forest_data/           # Sentinel-2 derived forest mask
 ├── figures/                # All output figures (300 DPI PNG)
 └── results/                # Progress reports and documentation
 ```
@@ -88,7 +88,7 @@ Place the following files in `data/` before running:
 - `RogersPass_dtm.tif` — NRCan MRDEM-30 digital terrain model
 - `RogersPass_dsm.tif` — NRCan digital surface model
 
-The forest mask files need to be located in `forrest_data/`. See [DATA_SETUP.md](DATA_SETUP.md) for instructions on downloading and generating all required data files.
+The forest mask files need to be located in `forest_data/`. See [DATA_SETUP.md](DATA_SETUP.md) for instructions on downloading and generating all required data files.
 
 ### Run order
 Open MATLAB, set working directory to the project root, then run scripts in order:

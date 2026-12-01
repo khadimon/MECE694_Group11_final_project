@@ -20,7 +20,7 @@ Alternatively, ask the authors for the files directly (contact info below).
  
 ### 2. Forest mask (Sentinel-2 NDVI)
  
-The final clipped forest mask (`forest_mask_30m.tif`) is already in `forrest_data/` in this repo.
+The final clipped forest mask (`forest_mask_30m.tif`) is already in `forest_data/` in this repo.
 You do not need to regenerate it. Skip to **Run order** below.
  
 If you want to regenerate it from scratch, follow these steps:
@@ -50,21 +50,21 @@ If you want to regenerate it from scratch, follow these steps:
 6. Threshold to forest mask:
    `Raster → Raster Calculator`
    Formula: `("ndvi_rogers@1" >= 0.25) * 1`
-   Output: `forrest_mask_raw.tif`
+   Output: `forest_mask_raw.tif`
 #### Step C — Clip and resample to match DTM grid in OSGeo4W Shell
 Open **OSGeo4W Shell** (installed with QGIS, search Start menu) and run:
  
 ```bash
 gdal_translate -projwin 453963.63 5690053.55 471063.63 5675653.55 -tr 30 30 -of GTiff ^
-  "path\to\forrest_mask_raw.tif" ^
-  "path\to\MECE694_final_project\forrest_data\forest_mask_30m.tif"
+  "path\to\forest_mask_raw.tif" ^
+  "path\to\MECE694_final_project\forest_data\forest_mask_30m.tif"
 ```
  
 Replace `path\to\` with your actual folder paths.
  
 Verify the output:
 ```bash
-gdalinfo "path\to\forrest_data\forest_mask_30m.tif"
+gdalinfo "path\to\forest_data\forest_mask_30m.tif"
 ```
  
 Expected output:
@@ -82,7 +82,7 @@ MECE694_final_project/
 ├── data/
 │   ├── RogersPass_dtm.tif     ← download from NRCan
 │   └── RogersPass_dsm.tif     ← download from NRCan
-└── forrest_data/
+└── forest_data/
     └── forest_mask_30m.tif    ← already in repo
 ```
  

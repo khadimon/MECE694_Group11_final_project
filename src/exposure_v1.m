@@ -1,11 +1,11 @@
 %% exposure_v1.m
 % MECE 694 Final Project - Ski-touring route optimization, Rogers Pass
-% Step 5 (v1): Avalanche EXPOSURE model with real forrest suppression.
+% Step 5 (v1): Avalanche EXPOSURE model with real forest suppression.
 %
 % Changes from v0:
-%   - Loads Sentinel-2 NDVI-derived forrest mask (forrest_mask_30m.tif)
-%   - Forrest suppresses release-area potential by 80% (alpha_release)
-%   - Forrest suppresses overhead/runout exposure by 50% (alpha_runout)
+%   - Loads Sentinel-2 NDVI-derived forest mask (forest_mask_30m.tif)
+%   - Forest suppresses release-area potential by 80% (alpha_release)
+%   - Forest suppresses overhead/runout exposure by 50% (alpha_runout)
 %   - useCanopy placeholder removed (replaced by real data)
 %   - Saves to exposure_v1.mat
 %
@@ -14,7 +14,7 @@
 %   - overhead exposure: could an avalanche starting ABOVE reach this cell?
 %
 % Inputs:  data/terrain.mat, features.mat, costs.mat, routes.mat
-%          forrest_data/forrest_mask_30m.tif
+%          forest_data/forest_mask_30m.tif
 % Output:  data/exposure_v1.mat
 
 clear; clc; close all;
@@ -27,13 +27,13 @@ load(fullfile(dataDir, 'routes.mat'),   'dest', 'startIdx');
 [nR, nC, nD] = size(timeH);
 N = nR * nC;
 
-% ── Forrest mask (v1 addition) ─────────────────────────────────────────
-[forrest_raw, ~] = readgeoraster(fullfile('forrest_data', 'forrest_mask_30m.tif'));
-forrest_mask = double(forrest_raw);
-forrest_mask(forrest_mask < 0) = 0;       % remove NoData values
-forrest_mask = forrest_mask(1:nR, 1:nC);  % ensure exact size match with DEM
-fprintf('Forrest mask loaded: %d x %d, mean cover = %.1f%%\n', ...
-        size(forrest_mask,1), size(forrest_mask,2), 100*mean(forrest_mask(:)));
+% ── Forest mask (v1 addition) ─────────────────────────────────────────
+[forest_raw, ~] = readgeoraster(fullfile('forest_data', 'forest_mask_30m.tif'));
+forest_mask = double(forest_raw);
+forest_mask(forest_mask < 0) = 0;       % remove NoData values
+forest_mask = forest_mask(1:nR, 1:nC);  % ensure exact size match with DEM
+fprintf('Forest mask loaded: %d x %d, mean cover = %.1f%%\n', ...
+        size(forest_mask,1), size(forest_mask,2), 100*mean(forest_mask(:)));
 
 %% 1. Parameters
 e.praLow   = 28;   % deg: PRA starts rising
@@ -45,9 +45,9 @@ e.praMin   = 0.5;  % cells with PRA >= this act as avalanche sources for runout
 e.alpha    = 24;   % deg: Flow-Py alpha angle (Sykes et al. 2024, Rogers Pass)
 e.spread   = 1;    % cells of lateral spreading each side of the flow line (+/-30 m)
 
-% Forrest suppression factors (Bebi et al. 2009)
-alpha_release = 0.8;   % forrest reduces release probability by 80%
-alpha_runout  = 0.5;   % forrest reduces runout exposure by 50%
+% Forest suppression factors (Bebi et al. 2009)
+alpha_release = 0.8;   % forest reduces release probability by 80%
+alpha_runout  = 0.5;   % forest reduces runout exposure by 50%
 
 % Weighted-sum sweep: cost = time + w * exposure (both in minutes)
 wList = [0 0.25 0.5 1 2 4 8 16 32 64];
@@ -60,8 +60,8 @@ pra(slope >= e.praFull & slope <= e.praHigh) = 1;
 m = slope > e.praHigh & slope < e.praZero;
 pra(m) = (e.praZero - slope(m)) / (e.praZero - e.praHigh);
 
-% v1: real forrest suppression on release potential
-pra = pra .* (1 - alpha_release * forrest_mask);
+% v1: real forest suppression on release potential
+pra = pra .* (1 - alpha_release * forest_mask);
 
 %% 3. Flow direction: D8 steepest descent
 bestDrop = zeros(nR, nC);  bestDir = zeros(nR, nC);
@@ -102,8 +102,8 @@ counts = maxFilter(counts, e.spread);
 % Log-scale and normalise to 0..1
 overhead = log1p(counts) / log1p(max(counts(:)));
 
-% v1: real forrest suppression on runout/overhead exposure
-overhead = overhead .* (1 - alpha_runout * forrest_mask);
+% v1: real forest suppression on runout/overhead exposure
+overhead = overhead .* (1 - alpha_runout * forest_mask);
 
 %% 5. Cell exposure and per-move exposure cost
 exposure = max(pra, overhead);
@@ -121,7 +121,7 @@ for k = 1:nD
     expoMin(:,:,k) = ek;
 end
 
-fprintf('--- Exposure v1 (with forrest suppression) ---\n');
+fprintf('--- Exposure v1 (with forest suppression) ---\n');
 fprintf('Release sources: %d cells (%.1f%% of area)\n', numel(src), 100*numel(src)/N);
 fprintf('Cells reached by at least one avalanche: %.1f%%\n', 100*mean(counts(:) > 0));
 fprintf('Cells with exposure > 0.5: %.1f%%\n', 100*mean(exposure(:) > 0.5));
@@ -161,14 +161,14 @@ end
 xC = R.XWorldLimits + [0.5 -0.5]*cs;
 yC = fliplr(R.YWorldLimits + [0.5 -0.5]*cs);
 
-% (a) Forrest mask overlay on hillshade
-figure('Name', 'Forrest mask v1', 'Position', [60 60 600 520]);
+% (a) Forest mask overlay on hillshade
+figure('Name', 'Forest mask v1', 'Position', [60 60 600 520]);
 imagesc(xC, yC, hillshade); colormap(gray); clim([0 1]);
 set(gca, 'YDir', 'normal'); axis image; hold on;
 green = cat(3, zeros(nR,nC), ones(nR,nC)*0.6, zeros(nR,nC));
-image(xC, yC, green, 'AlphaData', 0.5 * forrest_mask);
+image(xC, yC, green, 'AlphaData', 0.5 * forest_mask);
 hold off;
-title('Forrest mask (green = treed) over hillshade');
+title('Forest mask (green = treed) over hillshade');
 xlabel('Easting (m)'); ylabel('Northing (m)');
 
 % (b) Exposure maps: v1
@@ -231,7 +231,7 @@ end
 
 %% 8. Save
 save(fullfile(dataDir, 'exposure_v1.mat'), 'pra', 'overhead', 'exposure', 'counts', ...
-     'expoMin', 'timeMin', 'front', 'wList', 'e', 'forrest_mask', ...
+     'expoMin', 'timeMin', 'front', 'wList', 'e', 'forest_mask', ...
      'alpha_release', 'alpha_runout');
 fprintf('Saved exposure_v1.mat\n');
 

@@ -17,5 +17,5 @@ time_effort_models    % -> data/costs.mat
 astar_routes          % -> data/routes.mat
 search_comparison     % -> data/search_comparison.mat, figures/Search_*.png
 exposure_v0           % -> data/exposure_v0.mat
-exposure_v1           % -> data/exposure_v1.mat  (needs forrest_data/forrest_mask_30m.tif)
+exposure_v1           % -> data/exposure_v1.mat  (needs forest_data/forest_mask_30m.tif)
 exposure_v2           % -> data/exposure_v2.mat  (needs exposure_v1.mat)
