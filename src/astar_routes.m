@@ -17,8 +17,9 @@
 % Output:  data/routes.mat
 
 clear; clc; close all;
-addpath('src');
-dataDir = 'data';
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(projectDir, 'src'));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'terrain.mat'),  'dtm');
 load(fullfile(dataDir, 'features.mat'), 'hillshade');
 load(fullfile(dataDir, 'costs.mat'),    'timeH', 'effortJ', 'noGo', 'p', 'dirs', 'edgeLen', 'R', 'cs');

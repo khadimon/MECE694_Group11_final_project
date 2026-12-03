@@ -17,8 +17,9 @@
 % Output:  data/exposure_v0.mat
 
 clear; clc; close all;
-addpath('src');  
-dataDir = 'data';
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(projectDir, 'src'));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'terrain.mat'),  'dtm', 'canopy');
 load(fullfile(dataDir, 'features.mat'), 'slope', 'hillshade');
 load(fullfile(dataDir, 'costs.mat'),    'timeH', 'noGo', 'p', 'dirs', 'edgeLen', 'R', 'cs');

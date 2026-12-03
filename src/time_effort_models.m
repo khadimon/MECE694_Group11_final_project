@@ -12,7 +12,8 @@
 % Output: data/costs.mat
 
 clear; clc; close all;
-dataDir = 'data';
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'features.mat'), 'slope', 'edgeGrade', 'dirs', 'edgeLen', 'R', 'cs');
 [nR, nC, nDir] = size(edgeGrade);
 

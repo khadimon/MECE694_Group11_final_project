@@ -18,8 +18,9 @@
 % Output:  data/exposure_v1.mat
 
 clear; clc; close all;
-addpath('src');  
-dataDir = 'data';
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(projectDir, 'src'));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'terrain.mat'),  'dtm', 'canopy');
 load(fullfile(dataDir, 'features.mat'), 'slope', 'hillshade');
 load(fullfile(dataDir, 'costs.mat'),    'timeH', 'noGo', 'p', 'dirs', 'edgeLen', 'R', 'cs');
@@ -28,7 +29,15 @@ load(fullfile(dataDir, 'routes.mat'),   'dest', 'startIdx');
 N = nR * nC;
 
 % ── Forest mask (v1 addition) ─────────────────────────────────────────
-[forest_raw, ~] = readgeoraster(fullfile('forest_data', 'forest_mask_30m.tif'));
+forestMaskFile = fullfile(projectDir, 'forest_data', 'forest_mask_30m.tif');
+if ~isfile(forestMaskFile)
+    % Accept the misspelled folder and filename used by the existing workspace data.
+    forestMaskFile = fullfile(projectDir, 'forrest_data', 'forrest_mask_30m.tif');
+end
+if ~isfile(forestMaskFile)
+    error('Forest mask not found. Expected forest_data/forest_mask_30m.tif.');
+end
+[forest_raw, ~] = readgeoraster(forestMaskFile);
 forest_mask = double(forest_raw);
 forest_mask(forest_mask < 0) = 0;       % remove NoData values
 forest_mask = forest_mask(1:nR, 1:nC);  % ensure exact size match with DEM

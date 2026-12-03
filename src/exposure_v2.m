@@ -21,8 +21,9 @@
 % Output:  data/exposure_v2.mat
 
 clear; clc; close all;
-addpath('src');  
-dataDir = 'data';
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(projectDir, 'src'));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'terrain.mat'),  'dtm', 'canopy');
 load(fullfile(dataDir, 'features.mat'), 'slope', 'hillshade');
 load(fullfile(dataDir, 'costs.mat'),    'timeH', 'noGo', 'p', 'dirs', 'edgeLen', 'R', 'cs');
@@ -33,7 +34,15 @@ exposure_v1 = exposure;   % keep v1 for comparison plot
 N = nR * nC;
 
 % ── Forest mask ───────────────────────────────────────────────────────────────
-[forest_raw, ~] = readgeoraster(fullfile('forest_data', 'forest_mask_30m.tif'));
+forestMaskFile = fullfile(projectDir, 'forest_data', 'forest_mask_30m.tif');
+if ~isfile(forestMaskFile)
+    % Accept the misspelled folder and filename used by the existing workspace data.
+    forestMaskFile = fullfile(projectDir, 'forrest_data', 'forrest_mask_30m.tif');
+end
+if ~isfile(forestMaskFile)
+    error('Forest mask not found. Expected forest_data/forest_mask_30m.tif.');
+end
+[forest_raw, ~] = readgeoraster(forestMaskFile);
 forest_mask = double(forest_raw);
 forest_mask(forest_mask < 0) = 0;
 forest_mask = forest_mask(1:nR, 1:nC);
@@ -283,7 +292,7 @@ for j = 1:numel(dest)
 end
 
 %% 10. Save figures
-figDir = 'figures';
+figDir = fullfile(projectDir, 'figures');
 if ~exist(figDir, 'dir'), mkdir(figDir); end
 figs = findall(0, 'Type', 'figure');
 for f = 1:numel(figs)

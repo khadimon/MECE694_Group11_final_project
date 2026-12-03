@@ -15,7 +15,10 @@
 
 clear; clc; close all;
 
-dataDir = 'data';
+% Resolve data relative to this script, so run('src/terrain_features.m')
+% works whether MATLAB's current folder is the project root or src/.
+projectDir = fileparts(fileparts(mfilename('fullpath')));
+dataDir = fullfile(projectDir, 'data');
 load(fullfile(dataDir, 'terrain.mat'), 'dtm', 'R', 'cellSize');
 [nR, nC] = size(dtm);
 cs = cellSize;   % 30 m
