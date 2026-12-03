@@ -1,0 +1,29 @@
+\begin{table}[h!]
+\centering
+\small
+\caption{Fuzzy rule base (35 rules). Each cell is the output exposure class for IF slope AND forest AND overhead.}
+\label{tab:rules}
+\begin{tabular}{llccc}
+\toprule
+ & & \multicolumn{3}{c}{Overhead exposure} \\
+\cmidrule(lr){3-5}
+Slope & Forest & low & medium & high \\
+\midrule
+low & open & negligible & low & moderate \\
+ & scattered & negligible & -- & -- \\
+ & dense & negligible & -- & low \\
+\midrule
+moderate & open & moderate & high & high \\
+ & scattered & low & moderate & moderate \\
+ & dense & negligible & low & low \\
+\midrule
+steep & open & high & extreme & extreme \\
+ & scattered & moderate & high & extreme \\
+ & dense & low & moderate & high \\
+\midrule
+very steep & open & low & high & extreme \\
+ & scattered & low & moderate & high \\
+ & dense & negligible & low & moderate \\
+\bottomrule
+\end{tabular}
+\end{table}
