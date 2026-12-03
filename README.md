@@ -68,8 +68,9 @@ MECE694_final_project/
 │   ├── exposure_v0.m       # Step 5a: terrain-only exposure model
 │   ├── exposure_v1.m       # Step 5b: + Sentinel-2 forest suppression
 │   └── exposure_v2.m       # Step 5c: Mamdani fuzzy inference system
-├── data/                   # Input terrain data (DTM + DSM .tif files)
-├── forest_data/           # Sentinel-2 derived forest mask
+├── data/                   # Input terrain rasters (DTM + DSM; provided in repo)
+├── forest_reprojected.zip  # Forest-mask rasters (archive filenames use "forrest")
+├── forest_data/             # Extract archive here; rename forrest_mask_30m.tif
 ├── figures/                # All output figures (300 DPI PNG)
 └── results/                # Progress reports and documentation
 ```
@@ -84,28 +85,17 @@ MECE694_final_project/
 - Fuzzy Logic Toolbox
 
 ### Data setup
-Place the following files in `data/` before running:
-- `RogersPass_dtm.tif` — NRCan MRDEM-30 digital terrain model
-- `RogersPass_dsm.tif` — NRCan digital surface model
-
-The forest mask files need to be located in `forest_data/`. See [DATA_SETUP.md](DATA_SETUP.md) for instructions on downloading and generating all required data files.
+The repository already contains `data/RogersPass_dtm.tif` and `data/RogersPass_dsm.tif`; no terrain download is needed. Extract `forest_reprojected.zip` into `forest_data/`. The archive calls the final mask `forrest_mask_30m.tif` (with a double “r”); rename it to `forest_mask_30m.tif` (one “r” in “forest”). The scripts expect `forest_data/forest_mask_30m.tif`. The archive also includes raw and reprojected intermediate rasters. See [DATA_SETUP.md](DATA_SETUP.md) for exact filenames and optional instructions to rebuild the mask from Sentinel-2 imagery.
 
 ### Run order
-Open MATLAB, set working directory to the project root, then run scripts in order:
+Open MATLAB, set the current folder to the project root, and run the driver:
 
 ```matlab
 cd('path/to/MECE694_final_project')
-
-run('src/load_terrain.m')        % ~10 s  → data/terrain.mat
-run('src/terrain_features.m')    % ~15 s  → data/features.mat
-run('src/time_effort_models.m')  % ~30 s  → data/costs.mat
-run('src/astar_routes.m')        % ~2 min → data/routes.mat
-run('src/exposure_v0.m')         % ~3 min → data/exposure_v0.mat
-run('src/exposure_v1.m')         % ~3 min → data/exposure_v1.mat
-run('src/exposure_v2.m')         % ~5 min → data/exposure_v2.mat
+run_all
 ```
 
-Each script saves its outputs to `data/` and figures to `figures/`.
+`run_all.m` calls the scripts in the required order. They regenerate intermediate `.mat` files in `data/` and figures in `figures/`. The forest mask must be extracted before running the v1 and v2 exposure steps.
 
 ---
 
