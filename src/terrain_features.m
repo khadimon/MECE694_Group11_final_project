@@ -190,6 +190,9 @@ save(fullfile(dataDir, 'features.mat'), 'slope', 'aspect', 'curvature', 'hillsha
      'edgeGrade', 'dirs', 'dirNames', 'edgeLen', 'elevBand', 'btlTop', 'tlTop', 'R', 'cs');
 fprintf('Saved features.mat\n');
 
+% Save figures to figures/
+saveFigures('terrain_features');
+
 %% ---------- Local helper functions ----------
 function showLayer(Z, R, cs, ttl)
     % Plot a grid layer in real-world UTM coordinates, north up.

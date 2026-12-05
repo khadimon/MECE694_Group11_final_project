@@ -125,6 +125,9 @@ title('Time vs effort for every uphill move');
 save(fullfile(dataDir, 'costs.mat'), 'timeH', 'effortJ', 'noGo', 'p', 'dirs', 'edgeLen', 'R', 'cs');
 fprintf('Saved costs.mat\n');
 
+% Save figures to figures/
+saveFigures('time_effort_models');
+
 %% ===================== Model functions =====================
 function t = timeCost(Lh, dz, p)
 % Time (hours) to move horizontal distance Lh while gaining dz, on skins.

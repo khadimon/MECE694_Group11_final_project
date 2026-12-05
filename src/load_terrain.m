@@ -113,3 +113,6 @@ xlabel('Easting (m)'); ylabel('Northing (m)'); zlabel('Elevation (m)');
 %% 9. Save everything in one .mat file for the later steps
 save(fullfile(dataDir, 'terrain.mat'), 'dtm', 'dsm', 'canopy', 'R', 'cellSize');
 fprintf('Saved terrain.mat\n');
+
+% Save figures to figures/
+saveFigures('load_terrain');

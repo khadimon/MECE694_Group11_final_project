@@ -244,6 +244,9 @@ save(fullfile(dataDir, 'exposure_v1.mat'), 'pra', 'overhead', 'exposure', 'count
      'alpha_release', 'alpha_runout');
 fprintf('Saved exposure_v1.mat\n');
 
+% Save figures to figures/
+saveFigures('exposure_v1');
+
 %% ======================= Local functions =======================
 function c = pathCost(path, cube, dirs, nR, nC)
     [r, cl] = ind2sub([nR nC], path);

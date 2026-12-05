@@ -228,6 +228,9 @@ save(fullfile(dataDir, 'exposure_v0.mat'), 'pra', 'overhead', 'exposure', 'count
      'expoMin', 'timeMin', 'front', 'wList', 'e');
 fprintf('Saved exposure_v0.mat\n');
 
+% Save figures to figures/
+saveFigures('exposure_v0');
+
 %% ======================= Local functions =======================
 function c = pathCost(path, cube, dirs, nR, nC)
 % Sum a per-move cost cube along a path.

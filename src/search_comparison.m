@@ -216,12 +216,8 @@ title('Runtime');
 %% 7. Save
 save(fullfile(dataDir, 'search_comparison.mat'), 'meth', 'objNames', 'cost', 'gap', ...
      'nExp', 'tRun', 'timeOf', 'effOf', 'lenKm', 'paths', 'sep', 'close60');
-if ~exist(figDir, 'dir'), mkdir(figDir); end
-exportgraphics(findobj('Type', 'figure', 'Name', 'Search footprint'), ...
-               fullfile(figDir, 'Search_footprint.png'), 'Resolution', 300);
-exportgraphics(findobj('Type', 'figure', 'Name', 'Search trade-off'), ...
-               fullfile(figDir, 'Search_tradeoff.png'), 'Resolution', 300);
-fprintf('\nSaved search_comparison.mat and figures/Search_*.png\n');
+fprintf('\nSaved search_comparison.mat\n');
+saveFigures('search_comparison');
 
 %% ======================= Local functions =======================
 function s = evalRoute(path, timeH, effortJ, dirs, edgeLen, p)

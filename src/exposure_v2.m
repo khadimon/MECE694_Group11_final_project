@@ -157,8 +157,9 @@ exposure_fis = reshape(max(0, min(1, exposure_fis_col)), nR, nC);
 
 %% 5. Stats comparison
 fprintf('\n--- Exposure comparison ---\n');
-fprintf('v0:  exposure>0.5 = 50.5%%  (terrain only)\n');
-fprintf('v1:  exposure>0.5 = 28.6%%  (+ Sentinel forest)\n');
+S0 = load(fullfile(dataDir, 'exposure_v0.mat'), 'exposure');
+fprintf('v0:  exposure>0.5 = %.1f%%  (terrain only)\n', 100*mean(S0.exposure(:) > 0.5));
+fprintf('v1:  exposure>0.5 = %.1f%%  (+ Sentinel forest)\n', 100*mean(exposure_v1(:) > 0.5));
 fprintf('v2:  exposure>0.5 = %.1f%%  (Mamdani fuzzy)\n', ...
         100*mean(exposure_fis(:) > 0.5));
 
@@ -292,16 +293,7 @@ for j = 1:numel(dest)
 end
 
 %% 10. Save figures
-figDir = fullfile(projectDir, 'figures');
-if ~exist(figDir, 'dir'), mkdir(figDir); end
-figs = findall(0, 'Type', 'figure');
-for f = 1:numel(figs)
-    fname = strrep(figs(f).Name, ' ', '_');
-    fname = strrep(fname, '/', '_');
-    outpath = fullfile(figDir, [fname '.png']);
-    exportgraphics(figs(f), outpath, 'Resolution', 300);
-    fprintf('Saved figure: %s\n', fname);
-end
+saveFigures('exposure_v2');
 fprintf('All done.\n');
 
 %% ======================= Local functions =======================

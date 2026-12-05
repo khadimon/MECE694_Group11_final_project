@@ -25,7 +25,7 @@ data/*
 *.npz
 *.pkl
 
-# Outputs (regenerate with experiments.py)
+# Outputs
 results/*
 !results/.gitkeep
 # figures/ is tracked so the report figures are visible on GitHub
@@ -37,7 +37,8 @@ Thumbs.db
 .idea/
 
 # Secrets
-.envforest_data/*.jp2
+.env
+forest_data/*.jp2
 forest_data/B04_merged.tif
 forest_data/B08_merged.tif
 *.jp2
@@ -49,3 +50,11 @@ forest_data/forest_mask_raw.tif
 
 #MATLAB
 .MATLABDriveTag
+
+# Input rasters the code needs (exceptions to *.tif above)
+!data/RogersPass_dtm.tif
+!data/RogersPass_dsm.tif
+!forest_data/forest_mask_30m.tif
+
+# Local clean-up folder
+_to_delete/

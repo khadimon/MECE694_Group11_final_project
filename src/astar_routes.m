@@ -190,6 +190,9 @@ xlabel('Easting (m)'); ylabel('Northing (m)');
 save(fullfile(dataDir, 'routes.mat'), 'res', 'dest', 'startIdx', 'startName', 'objNames');
 fprintf('Saved routes.mat\n');
 
+% Save figures to figures/
+saveFigures('astar_routes');
+
 %% ======================= Local functions =======================
 
 function [path, cost, nExpanded] = astarGrid(costCube, startIdx, goalIdx, hVec, dirs)
