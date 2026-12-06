@@ -2,7 +2,7 @@
 
 **MECE 694: Applied Computational Intelligence for Engineers**  
 **University of Alberta**  
-**Authors:** Adam Jaikaran, Khadi Valieva
+**Group 11:** Adam Jaikaran, Khadi Valieva
 
 ---
 
