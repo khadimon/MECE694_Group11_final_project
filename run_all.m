@@ -7,6 +7,9 @@
 %
 % Each script starts with "clear; close all", so figures from one step are
 % closed when the next starts. To inspect a step, run the lines one at a time.
+%
+% All figures are saved to figures/. The original figures used in the report
+% are kept separately in figures_ours/, so a new run never overwrites them.
 
 cd(fileparts(mfilename('fullpath')));   % project root
 addpath('src');

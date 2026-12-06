@@ -51,7 +51,7 @@ All input data is included in this repository. No downloads or extraction are ne
    run_all
    ```
 
-`run_all.m` runs the eight scripts in `src/` in order (under a minute in total on a recent laptop). Each script saves its data to `data/` and its figures to `figures/` as 300 DPI PNGs, named `<FigureName>_<script>.png`. Each script closes the previous script's figures when it starts, so look at the saved PNGs or run a script by itself to inspect its figures.
+`run_all.m` runs the eight scripts in `src/` in order (under a minute in total on a recent laptop). Each script saves its data to `data/` and its figures to `figures/` as 300 DPI PNGs, named `<FigureName>_<script>.png`. The original figures used in the report and presentation are kept in `figures_ours/`, so a new run never overwrites them and the two sets can be compared. Each script closes the previous script's figures when it starts, so look at the saved PNGs or run a script by itself to inspect its figures.
 
 | Step | Script | Output | Report items |
 |------|--------|--------|--------------|
@@ -66,7 +66,7 @@ All input data is included in this repository. No downloads or extraction are ne
 
 Tables 4 and 5 are read from the route tables each exposure script prints (one row per destination and weight w; Table 5 uses the w = 0 rows).
 
-Scripts 2–8 need the outputs of the earlier steps, so run them in order. `exposure_v2.m` also needs `data/exposure_v1.mat`. During step 8, MATLAB may print FIS warnings that no rule fired for some inputs; these cells get the default output of 0.5 (see report Section 4.7).
+Scripts 2–8 need the outputs of the earlier steps, so run them in order. `exposure_v2.m` also needs `data/exposure_v1.mat`. In step 8, about 0.35% of cells (low slope, dense forest, medium overhead) match no fuzzy rule and get MATLAB's default output of 0.5 (see report Section 4.7). The per-cell "no rules fired" warnings are switched off so the output stays readable.
 
 Helper files (not run directly):
 - `src/astarGrid.m`: A* search on the grid.
@@ -151,7 +151,8 @@ MECE694_final_project/
 ├── export_fuzzy_rules.m    # extra: rule table for the report
 ├── data/                   # input rasters (provided) + generated .mat files
 ├── forest_data/            # forest_mask_30m.tif (provided)
-├── figures/                # generated figures + report/presentation images
+├── figures/                # created by run_all: freshly generated figures
+├── figures_ours/           # original report/presentation figures (not overwritten)
 ├── final.qgz               # QGIS project used to clip the rasters
 └── results/                # (empty)
 ```

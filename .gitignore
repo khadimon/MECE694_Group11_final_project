@@ -28,7 +28,9 @@ data/*
 # Outputs
 results/*
 !results/.gitkeep
-# figures/ is tracked so the report figures are visible on GitHub
+# figures_ours/ holds the report figures and is tracked so they are visible on GitHub
+# figures/ is recreated by run_all.m and is not committed
+figures/
 
 # OS / editor
 .DS_Store

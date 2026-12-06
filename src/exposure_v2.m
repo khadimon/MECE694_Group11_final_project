@@ -151,7 +151,11 @@ slope_clipped = min(slope(:), 60);
 inputs = [slope_clipped, forest_mask(:), overhead(:)];
 fprintf('Evaluating FIS on %d cells...\n', N);
 tic;
-exposure_fis_col = evalfis(fis, inputs);
+% A few cells (low slope + dense forest + medium overhead, ~0.35% of the grid)
+% match no rule, so MATLAB gives them the default output 0.5. It would print one
+% warning per such cell, so that message is switched off; results are unchanged.
+evalOpt = evalfisOptions('NoRuleFiredMessage', 'none');
+exposure_fis_col = evalfis(fis, inputs, evalOpt);
 fprintf('Done in %.1f s\n', toc);
 exposure_fis = reshape(max(0, min(1, exposure_fis_col)), nR, nC);
 

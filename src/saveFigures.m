@@ -4,6 +4,7 @@ function saveFigures(scriptName)
 %   figures/ExposureV1_exposure_v1.png. The file name is the figure's Name
 %   in CamelCase followed by the script that made it, so re-running a
 %   script overwrites its own figures instead of creating new copies.
+%   The original figures used in the report are kept in figures_ours/.
     figDir = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'figures');
     if ~exist(figDir, 'dir'), mkdir(figDir); end
     figs = findall(0, 'Type', 'figure');
